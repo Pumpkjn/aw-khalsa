@@ -833,8 +833,9 @@ class AW_ESKIMO {
 			if ( !empty( $wc_products ) ) {
 				foreach ( $wc_products as $api_prod ) {
 					// Same style ref imported product to get category
-					// Some time they add a new color in to an existed product, when import to Woocommerce, thats product is existed, so we need to find that product based on the style_reference
+					// Some time they add a new color in to an existed product, when import to Woocommerce, thats product is existed, so we need to find that product based on the style_reference 
 					// School is a post type, Product is a post type, they need to map to each other by saving their ids as array under each other ( not like category ( terms ) ). A product can belong to Multiple school ( blank product can display at different school page. It can also come down to variable level like an M white shirt can belong to school A but a L white shirt can belong to School B. however they are one Product in Woocommerce )
+					// Reason why School is a post type not a Category of the product is because of the Requirement and Theme structure how to displaying the Product under school, SEO ...
 					$products = array();
 					if ( $api_prod->style_reference ) {
 						$products = get_posts( 
