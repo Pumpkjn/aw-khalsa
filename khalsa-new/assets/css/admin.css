@@ -1,0 +1,146 @@
+/* Style the tab */
+.aw-size-list {
+  margin-top: 20px;
+}
+.tab {
+  overflow: hidden;
+  border: 1px solid #ccc;
+  background-color: #f1f1f1;
+}
+
+/* Style the buttons that are used to open the tab content */
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  transition: 0.3s;
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+  background-color: #ddd;
+}
+
+/* Create an active/current tablink class */
+.tab button.active {
+  background-color: #ccc;
+}
+
+/* Style the tab content */
+.tabcontent {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-top: none;
+}
+
+.tabcontent.active {
+  display: block;
+}
+
+.school-prod-list li {
+  background: #fff;
+  border: 1px solid #000;
+  max-width: 50%;
+  padding: 5px;
+  cursor: grab;
+}
+
+.order-warehouse {
+  display:inline-block;
+  width:15px;
+  height:15px;
+  position: relative;
+}
+
+.order-warehouse span {
+  visibility: hidden;
+  width: 90px;
+  color: #fff;
+  text-align: center;
+  border-radius: 10px;
+  padding: 5px;
+  position: absolute;
+  top: -45px;
+  z-index: 1;
+}
+
+.order-warehouse:hover span {
+  visibility: visible;
+}
+
+.order-status.status-picking {
+  background: #ed6044;
+  color: #fff;
+}
+
+.post-type-shop_order .wp-list-table tbody td.wc-hl {
+  background: #FFACAC;
+}
+
+#woocommerce-order-items .wc-order-totals .label {
+  color: #000;
+}
+
+
+.wooconvo-send .msg {
+  background: white;
+  min-width: 240px;
+  padding: 10px;
+  border-radius: 5px;
+  /* margin-right: 12px; */
+}
+
+.wooconvo-send .msg p {
+  white-space: normal;
+  font-size: 14px;
+}
+
+.wooconvo-send .self .avatar:after {
+  /* right: 12px; */
+  bottom: 14px;
+  border: 5px solid #EF5F3D;
+  border-right-color: transparent!important;
+  border-top-color: transparent!important;
+}
+
+.wooconvo-send .self .msg {
+  background-color: #EF5F3D;
+  color: #fff;
+}
+
+.wooconvo-send .self .msg p {
+  color: #fff;
+}
+
+.wooconvo-send .self .msg time {
+  color: #fff;
+}
+
+.wooconvo-send .msg time {
+  margin-top: 0;
+  font-size: 12px;
+  color: #000;
+}
+
+.wooconvo-send .msg .dashicons-clock {
+  font-size: 12px;
+  width: 12px;
+  height: 14px;
+  vertical-align: middle;
+}
+
+.type-shop_order.weekend-delivery {
+  background-color: #feff90!important;
+}
+
+.type-shop_order.nextday-delivery {
+  background-color: #ff9a9a !important;
+}
+
+.post-type-shop_order .wp-list-table .column-billing_address .description, .post-type-shop_order .wp-list-table .column-shipping_address .description {
+  color: #000!important;
+}

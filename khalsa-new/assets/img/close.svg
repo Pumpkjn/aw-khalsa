@@ -1,0 +1,14 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 339" preserveAspectRatio="xMidYMid meet" x="0" y="0" class="close-cursor" width="30px" height="30px">
+  <defs>
+    <style>.cursor-circle{fill:none;}.cursor-circle,.cursor-lines{stroke:#EF5F3D;stroke-miterlimit:10;stroke-width:5px;}.cursor-lines{fill:none;}</style>
+  </defs>
+  <title>triangleAsset 2</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="Layer_1-2" data-name="Layer 1">
+      <circle class="cursor-circle" cx="169.5" cy="169.5" r="168"/>
+      <line class="cursor-lines" x1="110.46" y1="228.04" x2="228.54" y2="109.96"/>
+      <line class="cursor-lines" x1="228.54" y1="228.04" x2="110.46" y2="109.96"/>
+    </g>
+  </g>
+</svg>

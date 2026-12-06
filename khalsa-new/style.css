@@ -1,0 +1,92 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v7.0.29,
+* Autoprefixer: v9.7.6
+* Browsers: last 4 version
+*/
+
+/*
+ Theme Name:   Khasal - Moot Custom - New
+ Theme URI:    
+ Description:  Child theme
+ Author:       Allen
+ Template:     rigid
+ Version:      1.0.0
+ License:      GNU General Public License v2 or later
+ License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+ Tags:         rd
+ Text Domain:  aw
+*/
+
+/****** VARIABLES *********
+* Usage:
+
+.class{
+  padding: var(--page-padding);
+}
+
+*/
+:root{
+  --page-padding:10px;
+  --page-padding-mobile: 10px;
+  --reveal-menu-padding: 12px;
+  --reveal-menu-header-padding: 55px;
+  --reveal-menu-top-padding: 15px;
+  --menu-item-size: 1.3em;
+  --color-theme: #EF5F3D;
+  --color-grey: rgb(167, 167, 167);
+  --color-light-grey: #CCCCCC;
+  --color-dark-grey: #373737;
+  --color-menu-inactive: var(--color-grey);
+  --header-border-bottom: 1.4px solid #D0D2D3;
+  --color-menu-active: black;
+  --reveal-transition-time: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+
+}
+
+@font-face {
+  font-family: Perfograma;
+  src: url( assets/fonts/Perfograma.woff2 );
+}
+
+
+@font-face {
+  font-family: GT America;
+  src: url( assets/fonts/GT-America-Regular.woff2 );
+}
+
+@font-face {
+  font-family: Monserat;
+  src: url( assets/fonts/Montserrat-Regular.woff );
+}
+
+body {
+  font-family: GT America;
+}
+
+
+div.product div.summary p.stock {
+  border-top: unset!important;
+  border-bottom: unset!important;
+  margin: 0;
+  padding: 0;
+}
+
+.btn-primary.focus, .btn-primary:focus {
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+
+.btn-primary:not(:disabled):not(.disabled).active:focus, .btn-primary:not(:disabled):not(.disabled):active:focus, .show>.btn-primary.dropdown-toggle:focus {
+  -webkit-box-shadow: none;
+          box-shadow: none;
+  outline: 0;
+}
+
+.inner.school-shop {
+	border-bottom: 1px solid #e8e8e8;
+}
+
+.inner.school-shop.no-border {
+  border-bottom: none!important;
+}
