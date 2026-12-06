@@ -36,6 +36,7 @@
 // - api/Images/ImageData/{id}: Fetch an image by ID.
 // - api/Images/UpdateCartIDs: Write back local attachment IDs.
 
+// R1 . More Eskimo records meant more work in each cron run.
 // As the catalogue grew to around 10,000 product lines, large imports began
 // slowing the site during peak hours. Eskimo can return 25 to 50 records for
 // one WooCommerce product because it returns separate colour and category
@@ -43,9 +44,10 @@
 // records. Adding a school with around 50 products can generate 500 to 1,000
 // import records.
 //
-// The importer now queues new Eskimo records in a JSON file and processes one
+// The separate queue approach stores new Eskimo records in JSON and processes one
 // record per minute. A queue of 1,000 records takes about 1,000 minutes to clear,
-// spreading the server load across many runs.
+// spreading the server load across many runs. The checked-in cron still calls
+// the bulk import, so show the queue as a separate version of the workflow.
 //
 // A future admin tool could let staff run a batch manually during off-peak hours.
 
@@ -848,6 +850,7 @@ class AW_ESKIMO {
 	// This sends the last import timestamp as TimeStampFrom when available.
 	// Use full mode for an initial import into a fresh database. It omits the
 	// timestamp filter.
+	// R2 - Cron normally calls part. I use the previous timestamp so we process fewer records.
 	public function import_products( $type ) {
 		$access_token = $this->getAccessToken();
 
@@ -878,6 +881,7 @@ class AW_ESKIMO {
 	}
 
 	// Fetch Eskimo product data, using the previous import timestamp for incremental requests.
+	// R3 - Products/All gives me the styles. Then I fetch the SKUs for each candidate.
 	public function products( $access_token, $timeStamp = false ) {
 
 		// save this date to option :  date(DATE_ATOM,mktime(0,0,0,10,3,1975));
@@ -938,7 +942,7 @@ class AW_ESKIMO {
 				$v->sku = $v_skus ;
 			} else {
 				// Create log if the sku data is missing so we can trace back ( if we store the eskimo_identifier, we can fetch the sku data again using api/SKUs/SpecificIdentifier )
-				$this->create_log( $api_prod->eskimo_identifier );
+				$this->create_log( $v->eskimo_identifier );
 			}
 
 		}
@@ -963,6 +967,7 @@ class AW_ESKIMO {
 	}
 
 	// Process the fetched catalog records and collect WordPress IDs for mapping back to Eskimo.
+	// R4 - Main section. I match the style first, then link the existing product or create one.
 	function process_product_import( $wc_products ) {
 		if ( $wc_products ) {
 			
@@ -976,6 +981,7 @@ class AW_ESKIMO {
 				// Requires that the Eskimo Category has been imported ( normally we run the category imported first this to map the product to category or school, there also a manual tool/action we created to sync the product to school/category )
 				if ( empty( $api_prod->web_category_id ) || $api_prod->web_category_id === '0' ) { 
 					if ( $this->debug ) { error_log( 'Cat ID[' . $api_prod->eskimo_category_id . '] NOT Exists Cat Web_ID' ); }
+					unset( $wc_products[ $key ] );
 					continue; 
 				}
 
@@ -1032,6 +1038,7 @@ class AW_ESKIMO {
 
 							
 							if ( $prefix == $this->school_prefix ) {
+								$sku_count = count( $api_prod->sku );
 								$this->map_product_to_school( $product->ID, $category, $sku_count > 1 ? $api_prod->sku : array(), 'update' );
 							} else if ( $prefix == $this->taxanomy_prefix ) {
 								// is category
@@ -1132,6 +1139,7 @@ class AW_ESKIMO {
 
 	// Link an imported product and its matching variations to one school.
 	// Each Eskimo record represents one association, so retain other schools.
+	// R5 - One product can serve several schools, and each school can have different sizes.
 	function map_product_to_school( $product_id, $category, $skus, $log = '' ) {
 		$school_id = absint( substr( $category, strlen( $this->school_prefix ) ) );
 		if ( ! $product_id || ! $school_id || 'aw-school' !== get_post_type( $school_id ) ) {
@@ -1174,6 +1182,7 @@ class AW_ESKIMO {
 		}
 	}
 
+	// R6 - This handles one record. The checked-in cron calls the bulk import entry point.
 	function _import_single_product( $api_prod ) {
 		$products = array();
 		if ( $api_prod->style_reference ) {
@@ -1208,6 +1217,7 @@ class AW_ESKIMO {
 				$prefix = substr( $category, 0, 5);
 
 				if ( $prefix == $this->school_prefix ) {
+					$sku_count = count( $api_prod->sku );
 					$this->map_product_to_school( $product->ID, $category, $sku_count > 1 ? $api_prod->sku : array() );
 				} else if ( $prefix == $this->taxanomy_prefix ) {
 					// is category
@@ -1548,6 +1558,7 @@ class AW_ESKIMO {
 	}
 
 	// Send WooCommerce product IDs back to Eskimo.
+	// Review 07 - I send the WooCommerce IDs back so Eskimo can recognise mapped records next time.
 	function product_web_id_map( $result, $access_token ) {
 		// Send local WooCommerce product IDs back to Eskimo after import.
 		$map_url = $this->api_url . 'api/Products/UpdateCartIDs';
