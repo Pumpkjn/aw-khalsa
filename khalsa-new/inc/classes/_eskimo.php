@@ -98,162 +98,6 @@ class AW_ESKIMO {
 
 		$this->api_url = self::API_URL;
 
-		$dev = isset( $_GET['dev'] ) ? $_GET['dev'] : null;
-		if ( $dev ) {
-			add_action( 'init', array( $this, 'dev' ) );
-		}
-		
-	}
-
-	// Run development and repair routines selected through the dev query parameter.
-	function dev() {
-		global $aw_Woocommecer_extend;
-
-		// $order = wc_get_order( 97107 );
-
-		// foreach ( $order->get_items() as $item_id => $item ) {
-		// 	if ( $item['variation_id'] == 35072 ) {
-		// 		$new_quantity = 1;
-		// 		$item->set_quantity( (int) $new_quantity );
-		// 		$new_price = 20;
-		// 		$item->set_subtotal( $new_price ); 
-		// 		$item->set_total( $new_price  );
-
-		// 		$item->calculate_taxes();
-		// 		$item->save();
-		// 	}
-
-		// 	if ( $item['variation_id'] == 31592 ) {
-		// 		$new_quantity = 1;
-		// 		$item->set_quantity( (int) $new_quantity );
-		// 		$new_price = 18.5;
-		// 		$item->set_subtotal( $new_price ); 
-		// 		$item->set_total( $new_price  );
-
-		// 		$item->calculate_taxes();
-		// 		$item->save();
-		// 	}
-
-
-		// }
-
-		// Original order Update
-		// update_post_meta( 97107, 'ced_rnx_exchange_product', '');
-		// $order->calculate_totals();
-		// $order->update_status( 'wc-exrv', 'Original order reversed.' );
-		// $order->save();
-		// var_dump( $order );
-
-
-		// $this->_insert_eskimo_order( $access_token, $data, $order );
-
-		// if( !empty($results) ) {
-		// 	$order_id = $results[$count]->id;
-			// $order_id = 67707;
-			// $order_id = $_GET['order_id'];
-			// var_dump( $order_id );
-			// die();
-
-			// $stockLocation = get_post_meta( 70503, '_collect_warehouse', true );
-			// switch ( $stockLocation ) {
-			// 	case '2':
-			// 		$access_token = $this->getAccessToken( true );
-			// 		break;
-				
-			// 	default:
-			// 		$access_token = $this->getAccessToken();
-			// 		break;
-			// }
-
-			// $wp_user_id = get_post_meta(   70503, '_customer_user', true);
-			// $user = get_user_by( 'id', $wp_user_id );
-			// $user_id = $this->search_eskimo_user(  $access_token, $user );
-			// var_dump($user_id);
-			die();
-
-			// $order->add_order_note( $note );
-			
-			// -========================================
-
-			// $order = wc_get_order( 67526 );
-
-			// var_dump( get_post_meta( 67526, 'ced_rnx_exchange_product', true ) );
-			// update_post_meta( 67526, 'ced_rnx_exchange_product', array() );
-			
-			// remove discount
-			// $fees = $order->get_fees();
-			// foreach ( $fees as $fee ) {
-			// 	// var_dump( $fees );
-			// 	if( 'Refundable Amount' == $fee->get_name() ) {
-			// 		$order->remove_item( $fee->get_id() );
-			// 	}
-			// }
-			// $order->calculate_totals();
-			
-
-
-			// $this->_insert_eskimo_order( $access_token, $data, $order );
-
-			// var_dump( $data );
-			
-			// $order_id = 65732;
-			// $order = wc_get_order( $order_id );
-			// $refund_ids = get_post_meta( $order_id, '_refund_ids', false );
-
-			// $refundProducts = array();
-
-			// $refunds_product = get_post_meta( $order_id, 'ced_rnx_return_product', true );
-
-			// if( $refunds_product && $refunds_product != '' ) {
-			// 	foreach ( $refunds_product as $item_key => $item ) {
-			// 		if( $item['status'] == 'complete' ) {
-			// 			foreach( $item['products'] as $p ) {
-			// 				$product_qty = $p['qty'];
-			// 				if( $p['variation_id'] && $p['variation_id'] != '' ) {
-			// 					$product = wc_get_product( $p['variation_id'] );
-			// 				} else {
-			// 					$product = wc_get_product( $p['product_id'] );
-			// 				}
-							
-			// 				$sku = $product->get_sku();
-
-			// 				$refundProducts[] = array(
-			// 					'SKU' => $sku,
-			// 					'Qty' => $product_qty,
-			// 				);
-
-			// 			}
-			// 		}
-			// 	}
-			// }
-
-			// if( !empty( $refundProducts ) ) {
-			// 	$data = array(
-			// 		'GoodwillGestureAmount' => 0.0,
-			// 		'CarriageAmountGross' => number_format( $order->get_shipping_total(), 2 ),
-			// 		'RefundProducts' => $refundProducts,
-			// 		'OrderExternalIdentifier' => 'woocommerce_'.$order_id,
-			// 		// 'ReturnExternalIdentifier' => $order_id,
-			// 		'ReturnDate' => date("Y-m-d H:i:s"),
-			// 		'Order_ID'	=>	$order_id,
-			// 		'OrderType'	=>	2,
-	
-			// 	);
-
-
-			// 	// var_dump( $data );
-			// 	// die();
-	
-	
-
-	
-			// 	if ( $access_token ) {
-			// 		$this->_insert_refund_order( $access_token, $data );
-			// 	}
-			// }
-
-			
-		die();
 	}
 
 	// SETUP //
@@ -919,19 +763,7 @@ class AW_ESKIMO {
 		} 
 
 
-		// foreach ( $api_data as $k=>$v ) {
-		// 	if ( $v->web_id != 'mprod-26539' ) {
-		// 		// remove products
-		// 		unset( $api_data[ $k ] );
-		// 	}
-		// } 
 
-		// foreach ( $api_data as $k=>$v ) {
-		// 	if ( $v->web_id !== 'mprod-' ) {
-		// 		// remove products
-		// 		unset( $api_data[ $k ] );
-		// 	}
-		// } 
 
 
 
@@ -1920,11 +1752,6 @@ class AW_ESKIMO {
 			$url = $this->api_url . 'api/SKUs/All';
 			$api_data = $this->post_status( $url, $access_token, json_encode( $options ) );
 
-			// $dev = isset( $_GET['cron_dev'] ) ? $_GET['cron_dev'] : null;
-			// if( $dev ) {
-				// var_dump( $api_data );
-				// die();
-			// }
 
 			
 
