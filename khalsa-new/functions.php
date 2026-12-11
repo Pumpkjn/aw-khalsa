@@ -68,7 +68,7 @@ function theme_enqueue_styles() {
     wp_enqueue_style( 'menu-css', AW_STS_URI . '/assets/css/menu.css', array('rigid-responsive'));
     wp_enqueue_style( 'custom-css', AW_STS_URI . '/assets/css/custom.css');
     
-    wp_enqueue_script( 'aw-google-maps', 'https://maps.googleapis.com/maps/api/js?v=3.exp&sensor=true&key=AIzaSyAhZWm8asJRo-EXJA0Tro9MNyhoDy_vb2A', array(), '', true );
+    wp_enqueue_script( 'aw-google-maps', 'https://maps.googleapis.com/maps/api/js?v=3.exp&sensor=true&key=""', array(), '', true );
 	wp_enqueue_script( 'aw-bootstrap-js', AW_STS_URI . '/assets/js/bootstrap.min.js', array(), '', true );
 	wp_enqueue_script( 'aw-isotope-js', AW_STS_URI . '/assets/js/isotope.pkgd.min.js', array(), '', true );
 	wp_enqueue_script( 'aw-chosen-js', AW_STS_URI . '/assets/js/chosen.jquery.min.js', array(), '', true );
